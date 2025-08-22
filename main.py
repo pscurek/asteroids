@@ -2,6 +2,8 @@
 import pygame
 from constants import *
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     pygame.init()
@@ -16,6 +18,12 @@ def main():
     pos_x = SCREEN_WIDTH / 2
     pos_y = SCREEN_HEIGHT / 2
     player = Player(pos_x, pos_y)
+
+    asteroids = pygame.sprite.Group()
+    Asteroid.containers = (asteroids, updatable, drawable)
+
+    AsteroidField.containers = updatable
+    asteroid_field = AsteroidField()
 
     # Create game loop
     while True:
